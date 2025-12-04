@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c77e7a;
+            --secondary: #f4e4df;
+            --accent: #d4a59a;
+            --text: #4a3f3a;
+            --dark: #2a1f1a;
+            --light: #fff8f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-50px, 50px) rotate(180deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            color: var(--text);
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 20px); }
+        }
+
+        .scroll-hint span {
+            color: var(--primary);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title::after {
+            content: '♥';
+            display: block;
+            margin: 20px auto 0;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        /* Story Section */
+        .story-content {
+            background: white;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(199, 126, 122, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-content::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 150px;
+            color: var(--secondary);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .story-text {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: var(--text);
+            position: relative;
+            z-index: 1;
+            margin-bottom: 30px;
+        }
+
+        .story-text p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .story-text p:first-of-type::first-letter {
+            font-size: 4rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            float: left;
+            line-height: 1;
+            margin: 10px 10px 0 0;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, var(--secondary) 0%, var(--secondary) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 80%;
+            padding: 0 4px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Photo Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(199, 126, 122, 0.3);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .photo-placeholder svg {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 30px 20px 20px;
+            font-size: 1.1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover .photo-caption {
+            transform: translateY(0);
+        }
+
+        /* Music Section */
+        .music-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            text-align: center;
+            border-radius: 25px;
+            padding: 60px 40px;
+            margin-top: 40px;
+            box-shadow: 0 20px 60px rgba(199, 126, 122, 0.3);
+        }
+
+        .music-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .music-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .music-player {
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .song-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .song-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .song-list li:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(10px);
+        }
+
+        /* Timeline Section */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            text-align: right;
+            padding-right: calc(50% + 40px);
+        }
+
+        .timeline-item:nth-child(even) {
+            text-align: left;
+            padding-left: calc(50% + 40px);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border: 4px solid var(--light);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+        }
+
+        .timeline-date {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--secondary);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1.1rem;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        .heart-beat {
+            display: inline-block;
+            animation: heartBeat 1.5s infinite;
+            color: var(--primary);
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .story-content {
+                padding: 30px 25px;
+            }
+            
+            .story-text {
+                font-size: 1.1rem;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                text-align: left;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+            
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Particles Background Effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Untuk Cinta</h1>
+            <p>Cerita Kita yang Tak Terlupakan</p>
+        </div>
+        <div class="scroll-hint">
+            <span>↓ Scroll untuk membaca cerita kita</span>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="story">
+        <h2 class="section-title">Kisah Kita</h2>
+        <div class="story-content">
+            <div class="story-text">
+                <p>
+                    Aku masih ingat dengan jelas hari pertama kita bertemu. Saat itu, aku tidak pernah menyangka bahwa kehidupan akan membawa kita bersama dalam sebuah perjalanan yang begitu indah dan penuh makna. <span class="highlight">Kamu datang seperti cahaya di tengah hari yang mendung</span>, membawa kehangatan yang selama ini aku cari.
+                </p>
+                <p>
+                    Setiap momen bersama kamu adalah hadiah yang tak ternilai. Dari percakapan pertama yang canggung, tawa yang mengisi hari-hari kita, hingga diam yang nyaman ketika kita saling memahami tanpa perlu kata-kata. Kamu mengajarkan ku arti dari kesabaran, kebaikan, dan cinta yang tulus. <span class="highlight">Kamu bukan hanya kekasih ku, tapi juga sahabat terbaik yang selalu ada</span> di setiap suka dan duka.
+                </p>
+                <p>
+                    Aku bersyukur untuk setiap kenangan yang telah kita ciptakan bersama. Kenangan akan tawa kita yang keras saat menonton film favorit, petualangan spontan yang membawa kita ke tempat-tempat baru, malam-malam panjang dimana kita berbagi mimpi dan harapan untuk masa depan. Setiap detik bersamamu adalah sebuah cerita yang ingin aku simpan selamanya dalam hatiku.
+                </p>
+                <p>
+                    Ada hari-hari sulit, tentu saja. Hari ketika kita bertengkar, ketika ego dan kesalahpahaman menghalangi jalan kita. Tapi justru di saat-saat itulah aku semakin yakin bahwa kamu adalah orang yang tepat untukku. <span class="highlight">Karena kita selalu menemukan jalan untuk saling memaafkan</span>, untuk belajar dan tumbuh bersama menjadi versi yang lebih baik dari diri kita masing-masing.
+                </p>
+                <p>
+                    Aku ingin kamu tahu bahwa <span class="highlight">cintaku padamu bukan hanya tentang kebahagiaan yang kita rasakan</span>, tetapi juga tentang komitmen untuk terus ada, untuk terus mencintai, bahkan ketika segalanya tidak sempurna. Cinta kita adalah tentang memilih untuk bersama di setiap fase kehidupan, dalam setiap musim yang datang dan pergi.
+                </p>
+                <p>
+                    Terima kasih telah menjadi alasan aku tersenyum setiap hari. Terima kasih telah menerima ku apa adanya, dengan segala kekurangan dan kelebihan. Terima kasih telah menjadi rumah dimana hatiku merasa aman dan dicintai. <span class="highlight">Bersamamu, aku menemukan arti dari kata 'rumah'</span> – bukan tentang tempat, tetapi tentang perasaan hangat ketika berada di dekatmu.
+                </p>
+                <p>
+                    Website ini adalah bentuk kecil dari rasa sayang ku yang begitu besar. Aku harap setiap kata, setiap foto, dan setiap lagu di sini bisa mengingatkan kamu betapa berartinya kamu dalam hidup ku. Kamu adalah takdir terindah yang pernah Tuhan titipkan dalam kehidupan ku.
+                </p>
+                <p>
+                    Aku mencintaimu, bukan hanya untuk hari ini, tetapi untuk setiap hari yang akan datang. <span class="highlight">Aku berjanji akan terus mencintaimu, di setiap langkah perjalanan kita</span>, di setiap liku takdir yang membentang. Terima kasih telah memilih untuk mencintai ku, untuk percaya pada kita, dan untuk menjadi bagian dari cerita hidupku.
+                </p>
+                <p style="text-align: center; margin-top: 40px; font-style: italic; font-size: 1.5rem; color: var(--primary);">
+                    Dengan segenap cinta,<br>
+                    Untuk orang yang paling berarti dalam hidupku ♥
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline">
+        <h2 class="section-title">Perjalanan Cinta Kita</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Pertemuan Pertama</div>
+                    <p>Hari ketika takdir mempertemukan kita. Saat itu aku tidak tahu bahwa kamu akan menjadi orang yang sangat berarti dalam hidupku.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Lop Lop😚</div>
+                    <p>Gugup, bahagia, dan penuh harapan. Aku ingat bagaimana jantungku berdebar saat melihatmu tersenyum.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Kata 'Aku Cinta Kamu'</div>
+                    <p>Tiga kata sederhana yang mengubah segalanya. Momen ketika kita resmi menjadi 'kita'.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Petualangan Bersama</div>
+                    <p>Setiap perjalanan, setiap tempat baru yang kita kunjungi bersama, menjadi kenangan indah yang tak terlupakan.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Hari Ini & Selamanya</div>
+                    <p>Setiap hari bersamamu adalah hadiah. Dan aku tidak sabar untuk menulis lebih banyak cerita bersama.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery">
+        <h2 class="section-title">Galeri Kenangan Kita</h2>
+        <div class="gallery">
+            <div class="photo-card">
+                <img src="WhatsApp_Image_2025-11-21_at_07_20_13_7fdcfbec.jpg" alt="Foto Kita 1">
+                <div class="photo-caption">Senyum Cantikmu yang Selalu Kurindukan</div>
+            </div>
+            <div class="photo-card">
+                <img src="WhatsApp_Image_2025-11-21_at_20_19_55_15c0d90a.jpg" alt="Foto Kita 2">
+                <div class="photo-caption">Momen Gemoy Kamuuu</div>
+            </div>
+            <div class="photo-card">
+                <img src="WhatsApp_Image_2025-11-23_at_12_24_08_5c0d93e3.jpg" alt="Foto Kita 3">
+                <div class="photo-caption">Lucu & Menggemaskan</div>
+            </div>
+            <div class="photo-card">
+                <img src="WhatsApp_Image_2025-11-25_at_10_37_18_1d34060b.jpg" alt="Foto Kita 4">
+                <div class="photo-caption">Cantik Natural</div>
+            </div>
+            <div class="photo-card">
+                <img src="WhatsApp_Image_2025-11-25_at_07_22_30_d55f0092.jpg" alt="Foto Kita 5">
+                <div class="photo-caption">Selalu di Hatiku</div>
+            </div>
+            <div class="photo-card">
+                <img src="1764811220338_image.png" alt="Foto Kita 6">
+                <div class="photo-caption">telfon pertama???</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Section -->
+    <section id="music">
+        <div class="music-section">
+            <h3>Lagu Untuk Kita</h3>
+            <p>Setiap lagu ini menceritakan perasaan ku untukmu</p>
+            <div class="music-player">
+                <!-- Lagu 1: Hingga Tua Bersamamu -->
+                <div style="margin-bottom: 25px; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px;">
+                    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/5b0NpyYAwW2dUGL08ir7Bg?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+                
+                <!-- Lagu 2: Penjaga Hati -->
+                <div style="margin-bottom: 25px; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px;">
+                    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/7F4tV8SiUy6itZTdAzdafO?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+                
+                <!-- Lagu 3: Anugerah Terindah -->
+                <div style="margin-bottom: 25px; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px;">
+                    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/1nc4oXLc3slDMDgl3DMRtJ?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+                
+                <!-- Lagu 4: Sempurna -->
+                <div style="margin-bottom: 25px; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px;">
+                    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/2UgCs0i0rNHUH2jKE5NZHE?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+                
+                <!-- Lagu 5: Melukis Senja -->
+                <div style="margin-bottom: 25px; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px;">
+                    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0ZEYRVISCaqz5yamWZWzaA?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 0.95rem; opacity: 0.8;">
+                    💕 Tekan ▶️ pada setiap lagu untuk memutarnya langsung dari website
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Dibuat dengan <span class="heart-beat">♥</span> untuk orang tersayang</p>
+        <p>Setiap hari bersamamu adalah hari terbaik dalam hidupku</p>
+        <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.7;">© 2024 - Untuk Selamanya</p>
+    </footer>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 5 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Add click handlers to song list
+        const songs = document.querySelectorAll('.song-list li');
+        songs.forEach(song => {
+            song.addEventListener('click', function() {
+                songs.forEach(s => s.style.background = 'rgba(255,255,255,0.15)');
+                this.style.background = 'rgba(255,255,255,0.3)';
+            });
+        });
+
+        // Smooth scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(50px)';
+            section.style.transition = 'opacity 1s ease, transform 1s ease';
+            observer.observe(section);
+        });
+
+        // Initialize particles
+        createParticles();
+
+        // Add hover effect to timeline items
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        timelineItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.querySelector('.timeline-dot').style.transform = 'translateX(-50%) scale(1.5)';
+            });
+            item.addEventListener('mouseleave', function() {
+                this.querySelector('.timeline-dot').style.transform = 'translateX(-50%) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
